@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proxy · TCP 隧道管理</title>
+<link rel="stylesheet" href="/console.css">
+<script defer src="/console.js"></script>
+</head>
+<body>
+<header><nav><div class="brand"><svg width="31" height="31" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10h22m-6-6 6 6-6 6M28 22H6m6 6-6-6 6-6"/></svg>Proxy</div><div class="version">TCP 隧道管理 &nbsp; / &nbsp; v2</div></nav></header>
+<main>
+<div class="line"><div><h1>端口映射</h1><p>客户端接入 &nbsp;<code>{{.Server}}</code> &nbsp; · &nbsp; 映射监听 &nbsp;<code>{{.Bind}}</code></p></div>
+<div class="metric"><strong id="summary">{{len .Rows}}</strong><small id="unit">条映射</small></div></div>
+{{if .Public}}<p class="warn">映射端口可被外部访问。请在防火墙中限制来源，并为本地服务启用身份验证。</p>{{else}}<p class="warn">当前仅服务器本机可以访问映射端口。需要对外提供服务时，请调整后台的 -bind 参数。</p>{{end}}
+{{if .Error}}<p class="warn error" role="alert">{{.Error}}</p>{{end}}
+<section class="pad"><h2>新建映射</h2>
+<form class="create" action="/tunnels" method="post">
+<label>映射名称<input required maxlength="64" name="name" placeholder="例如：开发环境"></label>
+<label>服务器映射端口<input required type="number" min="1024" max="65535" name="port" placeholder="18080"></label>
+<label>客户端本地端口<input required type="number" min="1" max="65535" name="local" placeholder="8080"></label>
+<button class="primary" name="action" value="create">＋ 创建映射</button></form></section>
+<section><div class="line pad"><h2>我的隧道</h2><small id="refresh" aria-live="polite">每 3 秒刷新状态</small></div>
+{{if .Rows}}
+<div class="grid head"><span>名称</span><span>映射 → 本地端口</span><span>状态</span><span>连接</span><span>客户端平台</span><span>操作</span></div>
+{{range .Rows}}
+<div class="grid row" data-port="{{.Port}}" data-paused="{{.Paused}}">
+<strong class="name">{{.Name}}</strong><code><span class="port">{{.Port}}</span> → <span class="local">{{.LocalPort}}</span></code>
+<div><span class="badge {{if .Online}}online{{else if .Error}}offline{{end}}">{{if .Online}}在线{{else if .Paused}}已暂停{{else if .Error}}{{.Error}}{{else}}待连接{{end}}</span></div>
+<span class="count"><span class="active">{{.Active}}</span><small class="mobile"> 个连接</small></span>
+<form class="download" action="/download/{{.Port}}"><select aria-label="{{.Name}} 客户端平台" name="platform">{{range $.Platforms}}<option value="{{.ID}}">{{.Name}}</option>{{end}}<option value="config">仅配置文件</option></select><button>下载</button></form>
+<form class="actions" method="post" action="/tunnels"><input type="hidden" name="port" value="{{.Port}}">{{if .Paused}}<button name="action" value="resume">恢复</button>{{else}}<button name="action" value="pause">暂停</button>{{end}}<button class="danger" name="action" value="delete">删除</button></form>
+</div>{{end}}
+{{else}}<div class="empty"><svg width="76" height="38" viewBox="0 0 76 38" stroke="currentColor" fill="none" stroke-width="2"><rect x="2" y="6" rx="4" width="21" height="26"/><rect x="53" y="6" rx="4" width="21" height="26"/><path d="M8 13h9m42 0h9M8 19h5m46 0h5M24 19h28" stroke-dasharray="4 2"/></svg><h2>暂无映射</h2><p>填写上方端口信息，创建后即可下载已配置的客户端。</p></div>{{end}}</section>
+<p class="tips">{{if .Platforms}}在内网机器上解压下载包，确认 client.json 中的本地端口后运行 proxy-client。每个映射仅允许一个客户端在线，下载包包含专属凭据，请妥善保管。{{else}}此开发版仅提供配置文件。执行 scripts/release.sh 后，发布版后台会内置各平台客户端。{{end}}</p>
+</main></body></html>

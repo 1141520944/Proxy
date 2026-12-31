@@ -1,0 +1,287 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f4f6fa;
+  color: #18233c;
+  font: 14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+main, nav {
+  width: min(1160px,92%);
+  margin: auto;
+}
+header {
+  background: #12223a;
+  color: white;
+}
+nav, .line, .actions, .download, .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+nav, .line {
+  justify-content: space-between;
+}
+nav {
+  height: 68px;
+}
+.brand {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: .4px;
+}
+.brand svg {
+  color: #5ce1bc;
+}
+.version {
+  color: #b8c7da;
+  font-size: 13px;
+}
+main {
+  padding: 36px 0;
+}
+h1, h2, p {
+  margin: 0;
+}
+h1 {
+  font-size: 27px;
+}
+h2 {
+  font-size: 17px;
+}
+p, small {
+  color: #5e6d83;
+  font-size: 13px;
+}
+code {
+  font: 14px ui-monospace,monospace;
+  overflow-wrap: anywhere;
+}
+section {
+  background: white;
+  border-radius: 14px;
+  border: 1px solid #dfe5ef;
+  margin-top: 22px;
+  overflow: hidden;
+  box-shadow: 0 3px 7px #18304904;
+}
+.pad {
+  padding: 22px 24px;
+}
+.create {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr auto;
+  gap: 16px;
+  align-items: end;
+  margin-top: 14px;
+}
+label {
+  font-weight: 550;
+  font-size: 13px;
+}
+button, select, input {
+  font: inherit;
+  border: 1px solid #ccd5e1;
+  border-radius: 7px;
+  background: white;
+  color: inherit;
+  padding: 0 12px;
+  height: 38px;
+}
+input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  font-weight: 400;
+  font-size: 14px;
+}
+button, select {
+  cursor: pointer;
+  white-space: nowrap;
+}
+button:hover, select:hover {
+  background: #f3f7fc;
+}
+.primary {
+  color: white;
+  background: #106b59;
+  border-color: #106b59;
+  padding: 0 22px;
+  font-weight: 600;
+}
+.primary:hover {
+  background: #095343;
+}
+.danger {
+  color: #bd3544;
+  border-color: transparent;
+}
+.danger:hover {
+  background: #fff1f3;
+}
+.warn {
+  color: #8a4c12;
+  background: #fff5df;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-top: 18px;
+}
+.error {
+  color: #af2842;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 20px;
+  background: #eef1f6;
+  color: #52627b;
+  font-size: 12px;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+.badge:before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.online {
+  background: #dff7ee;
+  color: #08705c;
+}
+.offline {
+  background: #fce8df;
+  color: #a74c25;
+}
+.empty {
+  text-align: center;
+  padding: 42px 20px 54px;
+  border-top: 1px solid #e6ebf1;
+}
+.empty svg {
+  color: #7790a6;
+  margin-bottom: 8px;
+}
+.empty p {
+  margin-top: 5px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1.3fr .75fr .45fr 1.7fr 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 16px 24px;
+  border-top: 1px solid #e6ebf1;
+  overflow-wrap: anywhere;
+}
+.head {
+  color: #5a6980;
+  background: #f8fafd;
+  font-size: 13px;
+  padding-block: 10px;
+}
+.grid button, .grid select {
+  font-size: 13px;
+  height: 34px;
+  padding: 0 9px;
+}
+.download button {
+  color: #086451;
+  border-color: #9dcfbe;
+}
+.actions {
+  gap: 4px;
+}
+.grid code {
+  white-space: nowrap;
+  font-size: 13px;
+}
+.port {
+  color: #0c715c;
+  font-weight: 650;
+}
+.count {
+  font: 13px ui-monospace,monospace;
+}
+.tips {
+  margin: 18px 2px;
+}
+.metric {
+  text-align: right;
+}
+.metric strong {
+  font: 600 24px ui-monospace,monospace;
+  color: #08705c;
+}
+.metric small {
+  margin-left: 8px;
+}
+.mobile {
+  display: none;
+}
+@media(max-width:1000px) {
+  .grid {
+    grid-template-columns: 1fr 1.4fr 1fr 1fr;
+  }
+  .download {
+    grid-column: 1/3;
+  }
+  .actions {
+    grid-column: 3/5;
+    justify-content: end;
+  }
+  .head {
+    display: none;
+  }
+  .mobile {
+    display: inline;
+  }
+  .create {
+    grid-template-columns: 1fr 1fr;
+  }
+  .grid code {
+    white-space: normal;
+  }
+}
+@media(max-width:640px) {
+  main {
+    padding-top: 22px;
+  }
+  .pad, .grid {
+    padding: 16px;
+  }
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .actions, .download {
+    grid-column: 1/3;
+    justify-content: start;
+  }
+  .create {
+    gap: 10px;
+  }
+  .create label:first-child, .create button {
+    grid-column: 1/3;
+  }
+  .line {
+    flex-wrap: wrap;
+  }
+  .metric strong {
+    font-size: 18px;
+  }
+  .metric {
+    white-space: nowrap;
+  }
+  h1 {
+    font-size: 23px;
+  }
+  .version {
+    font-size: 12px;
+  }
+  nav {
+    height: 58px;
+  }
+}

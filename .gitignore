@@ -1,0 +1,10 @@
+.idea/
+.DS_Store
+/dist/
+/data/
+client.json
+/proxy-client
+/proxy-server
+/proxy-client.exe
+/proxy-server.exe
+/internal/server/clients/*.zip
